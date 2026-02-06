@@ -1,173 +1,227 @@
-import { Phone, Clock, MapPin } from "lucide-react";
 import { useState, useEffect } from "react";
+import { Box, Typography } from "@mui/material";
+import PhoneIcon from "@mui/icons-material/Phone";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import LocationOnIcon from "@mui/icons-material/LocationOn";
+import { Container, Button } from "./ui";
+
+const BACKGROUND_IMAGES = [
+  { url: "https://images.pexels.com/photos/1581384/pexels-photo-1581384.jpeg?auto=compress&cs=tinysrgb&w=1200", alt: "店内の雰囲気" },
+  { url: "https://images.pexels.com/photos/2608517/pexels-photo-2608517.jpeg?auto=compress&cs=tinysrgb&w=1200", alt: "VIPルーム" },
+  { url: "https://images.pexels.com/photos/274192/pexels-photo-274192.jpeg?auto=compress&cs=tinysrgb&w=1200", alt: "バーカウンター" },
+  { url: "https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=1200", alt: "店舗外観" },
+];
+
+const INFO_ITEMS = [
+  { icon: AccessTimeIcon, label: "OPEN", value: "20:00 - 0:00" },
+  { icon: LocationOnIcon, label: "LOCATION", value: "小松市" },
+  { icon: PhoneIcon, label: "TEL", value: "0761-20-2022" },
+];
 
 export default function HeroSection() {
-  // 背景画像の配列（店舗の外観・内観）
-  const backgroundImages = [
-    {
-      url: "https://images.pexels.com/photos/1581384/pexels-photo-1581384.jpeg?auto=compress&cs=tinysrgb&w=1200",
-      alt: "店内の雰囲気",
-    },
-    {
-      url: "https://images.pexels.com/photos/2608517/pexels-photo-2608517.jpeg?auto=compress&cs=tinysrgb&w=1200",
-      alt: "VIPルーム",
-    },
-    {
-      url: "https://images.pexels.com/photos/274192/pexels-photo-274192.jpeg?auto=compress&cs=tinysrgb&w=1200",
-      alt: "バーカウンター",
-    },
-    {
-      url: "https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=1200",
-      alt: "店舗外観",
-    },
-  ];
+  const [currentIndex, setCurrentIndex] = useState(0);
 
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-
-  // 背景画像を自動切り替え（5秒間隔）
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prevIndex) =>
-        prevIndex === backgroundImages.length - 1 ? 0 : prevIndex + 1,
-      );
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, [backgroundImages.length]);
+    const id = setInterval(
+      () => setCurrentIndex((i) => (i === BACKGROUND_IMAGES.length - 1 ? 0 : i + 1)),
+      5000
+    );
+    return () => clearInterval(id);
+  }, []);
 
   return (
-    <section className="relative h-screen flex items-center overflow-hidden">
-      {/* 背景画像スライダー */}
-      <div className="absolute inset-0">
-        {backgroundImages.map((image, index) => (
-          <div
-            key={index}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-              index === currentImageIndex ? "opacity-100" : "opacity-0"
-            }`}
+    <Box
+      component="section"
+      sx={{
+        position: "relative",
+        height: "100vh",
+        display: "flex",
+        alignItems: "center",
+        overflow: "hidden",
+      }}
+    >
+      {BACKGROUND_IMAGES.map((img, index) => (
+        <Box
+          key={index}
+          sx={{
+            position: "absolute",
+            inset: 0,
+            opacity: index === currentIndex ? 1 : 0,
+            transition: "opacity 1s ease-in-out",
+          }}
+        >
+          <img
+            src={img.url}
+            alt={img.alt}
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          />
+        </Box>
+      ))}
+      <Box
+        sx={{
+          position: "absolute",
+          inset: 0,
+          bgcolor: "rgba(0,0,0,0.7)",
+          background: "linear-gradient(to right, rgba(0,0,0,0.8), rgba(0,0,0,0.4), transparent)",
+        }}
+      />
+      <Box
+        sx={{
+          position: "absolute",
+          top: "33%",
+          right: "25%",
+          width: 384,
+          height: 384,
+          borderRadius: "50%",
+          bgcolor: "rgba(212, 175, 55, 0.1)",
+          filter: "blur(80px)",
+          animation: "pulse 2s ease-in-out infinite",
+          "@keyframes pulse": { "0%, 100%": { opacity: 1 }, "50%": { opacity: 0.6 } },
+        }}
+      />
+
+      <Container sx={{ position: "relative", width: "100%" }}>
+        <Box sx={{ maxWidth: 600, mx: "auto", textAlign: "center" }}>
+          <Box sx={{ mb: 4 }}>
+            <Box
+              sx={{
+                width: 128,
+                height: 128,
+                mx: "auto",
+                mb: 3,
+                position: "relative",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                border: "2px solid",
+                borderColor: "primary.main",
+                borderRadius: "50%",
+                "&::before": {
+                  content: '""',
+                  position: "absolute",
+                  inset: 8,
+                  border: "1px solid",
+                  borderColor: "rgba(212, 175, 55, 0.5)",
+                  borderRadius: "50%",
+                },
+              }}
+            >
+              <Typography sx={{ color: "primary.main", fontSize: 20, fontWeight: 700 }}>
+                M
+              </Typography>
+            </Box>
+          </Box>
+
+          <Typography
+            component="h1"
+            sx={{
+              fontWeight: 700,
+              color: "text.primary",
+              fontSize: "clamp(1.75rem, 6vw, 3.75rem)",
+              letterSpacing: "0.1em",
+              mb: 4,
+            }}
           >
-            <img
-              src={image.url}
-              alt={image.alt}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        ))}
+            MASQUERADE
+          </Typography>
 
-        {/* オーバーレイ */}
-        <div className="absolute inset-0 bg-black/70"></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
-      </div>
-
-      {/* 装飾的な光の効果 */}
-      <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-[#d4af37]/10 rounded-full blur-3xl animate-pulse"></div>
-
-      <div className="relative max-w-[1280px] mx-auto px-6 md:px-12 lg:px-20 w-full">
-        <div className="max-w-[600px] text-center mx-auto">
-          {/* 装飾的なロゴマーク */}
-          <div className="mb-8">
-            <div className="w-32 h-32 mx-auto mb-6 relative">
-              <div className="absolute inset-0 border-2 border-[#d4af37] rounded-full animate-pulse"></div>
-              <div className="absolute inset-2 border border-[#d4af37]/50 rounded-full"></div>
-              <div className="flex items-center justify-center h-full">
-                <div className="font-serif text-[20px] text-[#d4af37] font-bold">
-                  M
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* メインタイトル */}
-          <h1 className="font-serif font-bold text-white leading-[1.1] mb-8">
-            <span className="block text-[clamp(28px,6vw,60px)] tracking-wider">
-              MASQUERADE
-            </span>
-          </h1>
-
-          {/* キャッチコピー */}
-          <div className="mb-8">
-            <div className="w-16 h-[1px] bg-[#d4af37] mb-6 mx-auto"></div>
-            <p className="font-serif text-[18px] lg:text-[20px] text-white leading-[1.8] tracking-wide mb-4">
+          <Box sx={{ mb: 4 }}>
+            <Box sx={{ width: 64, height: 1, bgcolor: "primary.main", mx: "auto", mb: 3 }} />
+            <Typography sx={{ color: "text.primary", fontSize: { xs: 18, lg: 20 }, mb: 1 }}>
               小松の夜を彩る上質な時間
-            </p>
-            <p className="font-serif text-[16px] lg:text-[18px] text-white/90 leading-[1.8] tracking-wide">
+            </Typography>
+            <Typography sx={{ color: "text.primary", fontSize: { xs: 16, lg: 18 }, opacity: 0.9 }}>
               大人だけの特別な空間で過ごす、至福のひととき
-            </p>
-          </div>
+            </Typography>
+          </Box>
 
-          {/* 営業情報 */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8 max-w-[500px] mx-auto">
-            <div className="flex flex-col items-center gap-2">
-              <Clock size={20} className="text-[#d4af37]" />
-              <div className="text-[#d4af37] text-[12px] font-serif tracking-wider">
-                OPEN
-              </div>
-              <div className="text-white text-[14px]">20:00 - 0:00</div>
-            </div>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" },
+              gap: 3,
+              mb: 4,
+              maxWidth: 500,
+              mx: "auto",
+            }}
+          >
+            {INFO_ITEMS.map((item) => (
+              <Box key={item.label} sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}>
+                <item.icon sx={{ fontSize: 20, color: "primary.main" }} />
+                <Typography variant="caption" sx={{ color: "primary.main" }}>
+                  {item.label}
+                </Typography>
+                <Typography variant="body2" sx={{ color: "text.primary" }}>
+                  {item.value}
+                </Typography>
+              </Box>
+            ))}
+          </Box>
 
-            <div className="flex flex-col items-center gap-2">
-              <MapPin size={20} className="text-[#d4af37]" />
-              <div className="text-[#d4af37] text-[12px] font-serif tracking-wider">
-                LOCATION
-              </div>
-              <div className="text-white text-[14px]">小松市</div>
-            </div>
-
-            <div className="flex flex-col items-center gap-2">
-              <Phone size={20} className="text-[#d4af37]" />
-              <div className="text-[#d4af37] text-[12px] font-serif tracking-wider">
-                TEL
-              </div>
-              <div className="text-white text-[14px]">0761-20-2022</div>
-            </div>
-          </div>
-
-          {/* CTA ボタン */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="inline-flex items-center justify-center px-10 py-4 bg-[#d4af37] text-black font-serif font-bold text-[14px] tracking-wider hover:bg-[#b8941f] transition-all duration-300 shadow-lg">
-              <Phone size={18} className="mr-3" />
+          <Box sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, gap: 2, justifyContent: "center" }}>
+            <Button variant="primary" startIcon={<PhoneIcon sx={{ fontSize: 18 }} />} href="tel:0761-20-2022" component="a">
               ご予約・お問い合わせ
-            </button>
-
-            <button className="inline-flex items-center justify-center px-10 py-4 bg-transparent border border-[#d4af37] text-[#d4af37] font-serif font-semibold text-[14px] tracking-wider hover:bg-[#d4af37]/10 transition-all duration-300">
+            </Button>
+            <Button variant="outlined" href="#access" component="a">
               アクセス情報
-            </button>
-          </div>
+            </Button>
+          </Box>
 
-          {/* 注意事項 */}
-          <div className="mt-8 pt-6 border-t border-white/20">
-            <p className="text-white/60 text-[12px] font-serif tracking-wide">
+          <Box sx={{ mt: 4, pt: 3, borderTop: "1px solid", borderColor: "rgba(255,255,255,0.2)" }}>
+            <Typography variant="caption" sx={{ color: "text.secondary" }}>
               ※ 20歳未満の方のご利用はお断りしております
-            </p>
-          </div>
-        </div>
-      </div>
+            </Typography>
+          </Box>
+        </Box>
+      </Container>
 
-      {/* スクロール指示 */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
-        <div className="text-white/60 text-[12px] font-serif tracking-wider mb-2">
+      <Box
+        sx={{
+          position: "absolute",
+          bottom: 32,
+          left: "50%",
+          transform: "translateX(-50%)",
+          textAlign: "center",
+        }}
+      >
+        <Typography variant="caption" sx={{ color: "text.secondary", display: "block", mb: 1 }}>
           scroll
-        </div>
-        <div className="w-[1px] h-12 bg-[#d4af37] animate-pulse"></div>
-      </div>
+        </Typography>
+        <Box sx={{ width: 1, height: 48, bgcolor: "primary.main", mx: "auto", animation: "pulse 1.5s ease-in-out infinite" }} />
+      </Box>
 
-      {/* 背景画像インジケーター */}
-      <div className="absolute bottom-8 right-8 flex space-x-2">
-        {backgroundImages.map((_, index) => (
-          <button
+      <Box sx={{ position: "absolute", bottom: 32, right: 32, display: "flex", gap: 1 }}>
+        {BACKGROUND_IMAGES.map((_, index) => (
+          <Box
             key={index}
-            onClick={() => setCurrentImageIndex(index)}
-            className={`w-2 h-2 rounded-full transition-all duration-300 ${
-              index === currentImageIndex
-                ? "bg-[#d4af37] scale-125"
-                : "bg-white/30 hover:bg-white/50"
-            }`}
+            component="button"
+            onClick={() => setCurrentIndex(index)}
+            sx={{
+              width: 8,
+              height: 8,
+              borderRadius: "50%",
+              border: "none",
+              cursor: "pointer",
+              bgcolor: index === currentIndex ? "primary.main" : "rgba(255,255,255,0.3)",
+              transform: index === currentIndex ? "scale(1.25)" : "scale(1)",
+              transition: "all 0.3s",
+              "&:hover": { bgcolor: "rgba(255,255,255,0.5)" },
+            }}
+            aria-label={`スライド ${index + 1}`}
           />
         ))}
-      </div>
+      </Box>
 
-      {/* 装飾的な要素 */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent"></div>
-    </section>
+      <Box
+        sx={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: 128,
+          background: "linear-gradient(to top, #000000, transparent)",
+        }}
+      />
+    </Box>
   );
 }

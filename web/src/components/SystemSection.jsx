@@ -1,168 +1,214 @@
+import { Box, Typography } from "@mui/material";
+import { Container, Section, SectionTitle } from "./ui";
+
+const SET_CHARGES = [
+  { label: "1名様", price: "¥5,000", highlight: false },
+  { label: "2名様", price: "¥4,000", highlight: false },
+  { label: "3～4名様", price: "¥3,000", highlight: true, badge: "団体様割引" },
+  { label: "5名様以上", price: "¥2,000", highlight: true, badge: "団体様割引" },
+];
+
 export default function SystemSection() {
   return (
-    <section
-      id="system"
-      className="py-20 bg-gradient-to-b from-[#1a1a1a] to-black"
-    >
-      <div className="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-20">
-        {/* セクションタイトル */}
-        <div className="text-center mb-16">
-          <div className="w-24 h-[1px] bg-[#d4af37] mx-auto mb-6"></div>
-          <h2 className="font-serif text-[clamp(32px,5vw,48px)] text-white tracking-wider mb-4">
-            SYSTEM
-          </h2>
-          <p className="font-serif text-[16px] text-white/70 tracking-wide max-w-[600px] mx-auto">
-            明確な料金システムで、安心してお楽しみいただけます
-          </p>
-        </div>
+    <Section id="system" variant="gradientAlt">
+      <Container>
+        <SectionTitle
+          title="SYSTEM"
+          subtitle="明確な料金システムで、安心してお楽しみいただけます"
+        />
 
-        {/* 特徴説明 */}
-        <div className="text-center mb-16">
-          <div className="bg-gradient-to-r from-[#d4af37]/20 to-[#d4af37]/10 border border-[#d4af37]/30 p-8 max-w-[800px] mx-auto">
-            <h3 className="font-serif text-[24px] text-[#d4af37] tracking-wider mb-4">
+        <Box sx={{ textAlign: "center", mb: 8 }}>
+          <Box
+            sx={{
+              maxWidth: 800,
+              mx: "auto",
+              p: 4,
+              border: "1px solid",
+              borderColor: "rgba(212, 175, 55, 0.3)",
+              background: "linear-gradient(to right, rgba(212,175,55,0.2), rgba(212,175,55,0.1))",
+            }}
+          >
+            <Typography variant="h6" sx={{ color: "primary.main", mb: 2 }}>
               時間制限なしのシステム
-            </h3>
-            <p className="font-serif text-white/90 text-[16px] leading-relaxed tracking-wide mb-4">
+            </Typography>
+            <Typography sx={{ color: "text.primary", mb: 2 }}>
               次の店内ご予約が入るまでは、時間は無制限となっております！
-            </p>
-            <div className="text-[14px] text-white/70 space-y-2">
-              <p>※ 店内予約混雑時は時間制となります</p>
-              <p>※ ご同伴の女性のお客様は無料！</p>
-              <p>※ 店内最大50名様までご利用可能</p>
-            </div>
-          </div>
-        </div>
+            </Typography>
+            <Typography variant="body2" sx={{ color: "text.secondary" }}>
+              ※ 店内予約混雑時は時間制となります
+              <br />※ ご同伴の女性のお客様は無料！
+              <br />※ 店内最大50名様までご利用可能
+            </Typography>
+          </Box>
+        </Box>
 
-        {/* セット料金 */}
-        <div className="mb-16">
-          <h3 className="font-serif text-[28px] text-[#d4af37] tracking-wider text-center mb-12">
-            SET CHARGES
-          </h3>
+        <Typography
+          variant="h5"
+          sx={{ color: "primary.main", textAlign: "center", letterSpacing: "0.1em", mb: 6 }}
+        >
+          SET CHARGES
+        </Typography>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* 1名様 */}
-            <div className="bg-gradient-to-b from-[#2a2a2a] to-[#1a1a1a] border border-[#d4af37]/30 p-6 text-center">
-              <div className="text-[20px] text-[#d4af37] font-serif tracking-wider mb-3">
-                1名様
-              </div>
-              <div className="text-[32px] text-white font-serif font-bold">
-                ¥5,000
-              </div>
-            </div>
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "1fr 1fr", lg: "repeat(4, 1fr)" },
+            gap: 3,
+            mb: 8,
+          }}
+        >
+          {SET_CHARGES.map((item) => (
+            <Box
+              key={item.label}
+              sx={{
+                position: "relative",
+                p: 3,
+                textAlign: "center",
+                border: item.highlight ? "2px solid" : "1px solid",
+                borderColor: "primary.main",
+                bgcolor: item.highlight ? "rgba(58, 48, 35, 0.5)" : "background.paper",
+                background: item.highlight
+                  ? "linear-gradient(to bottom, #2a2a2a, #1a1a1a)"
+                  : "linear-gradient(to bottom, #2a2a2a, #1a1a1a)",
+              }}
+            >
+              {item.badge && (
+                <Box
+                  sx={{
+                    position: "absolute",
+                    top: 0,
+                    left: "50%",
+                    transform: "translate(-50%, -50%)",
+                    bgcolor: "primary.main",
+                    color: "primary.contrastText",
+                    px: 1.5,
+                    py: 0.5,
+                    fontSize: 10,
+                    letterSpacing: "0.1em",
+                  }}
+                >
+                  {item.badge}
+                </Box>
+              )}
+              <Typography sx={{ color: "primary.main", fontSize: 20, mb: 1, mt: item.badge ? 1 : 0 }}>
+                {item.label}
+              </Typography>
+              <Typography sx={{ color: "text.primary", fontWeight: 700, fontSize: 32 }}>
+                {item.price}
+              </Typography>
+            </Box>
+          ))}
+        </Box>
 
-            {/* 2名様 */}
-            <div className="bg-gradient-to-b from-[#2a2a2a] to-[#1a1a1a] border border-[#d4af37]/30 p-6 text-center">
-              <div className="text-[20px] text-[#d4af37] font-serif tracking-wider mb-3">
-                2名様
-              </div>
-              <div className="text-[32px] text-white font-serif font-bold">
-                ¥4,000
-              </div>
-            </div>
-
-            {/* 3-4名様 */}
-            <div className="bg-gradient-to-b from-[#3a3023] to-[#2a241a] border-2 border-[#d4af37] p-6 text-center relative">
-              <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-[#d4af37] text-black px-3 py-1 text-[10px] font-serif tracking-wider">
-                団体様割引
-              </div>
-              <div className="text-[20px] text-[#d4af37] font-serif tracking-wider mb-3 mt-2">
-                3～4名様
-              </div>
-              <div className="text-[32px] text-white font-serif font-bold">
-                ¥3,000
-              </div>
-            </div>
-
-            {/* 5名様以上 */}
-            <div className="bg-gradient-to-b from-[#3a3023] to-[#2a241a] border-2 border-[#d4af37] p-6 text-center relative">
-              <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-[#d4af37] text-black px-3 py-1 text-[10px] font-serif tracking-wider">
-                団体様割引
-              </div>
-              <div className="text-[20px] text-[#d4af37] font-serif tracking-wider mb-3 mt-2">
-                5名様以上
-              </div>
-              <div className="text-[32px] text-white font-serif font-bold">
-                ¥2,000
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* ドリンク料金 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* お客様ドリンク */}
-          <div>
-            <h4 className="font-serif text-[20px] text-[#d4af37] tracking-wider mb-6 text-center">
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", lg: "1fr 1fr" },
+            gap: 6,
+          }}
+        >
+          <Box>
+            <Typography
+              variant="h6"
+              sx={{ color: "primary.main", textAlign: "center", mb: 3 }}
+            >
               お客様ドリンク
-            </h4>
-            <div className="bg-[#1a1a1a] border border-[#d4af37]/20 p-6 space-y-4">
-              <div className="bg-[#d4af37]/10 border border-[#d4af37]/30 p-4 mb-4 text-center">
-                <div className="text-[#d4af37] font-serif text-[18px] tracking-wider mb-2">
-                  飲み放題
-                </div>
-                <div className="text-white/90 text-[14px] font-serif">
+            </Typography>
+            <Box
+              sx={{
+                bgcolor: "background.paper",
+                border: "1px solid",
+                borderColor: "rgba(212, 175, 55, 0.2)",
+                p: 3,
+              }}
+            >
+              <Box
+                sx={{
+                  bgcolor: "rgba(212, 175, 55, 0.1)",
+                  border: "1px solid",
+                  borderColor: "rgba(212, 175, 55, 0.3)",
+                  p: 2,
+                  mb: 2,
+                  textAlign: "center",
+                }}
+              >
+                <Typography sx={{ color: "primary.main", fontSize: 18 }}>飲み放題</Typography>
+                <Typography variant="body2" sx={{ color: "text.primary" }}>
                   生ビール・ハイボール・焼酎・水割り・サワー類
-                </div>
-              </div>
-              <div className="flex justify-between items-center border-b border-white/10 pb-2">
-                <span className="text-white font-serif">
-                  シャンパン（ボトル）
-                </span>
-                <span className="text-[#d4af37]">¥15,000〜</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-white font-serif">ワイン（ボトル）</span>
-                <span className="text-[#d4af37]">¥8,000〜</span>
-              </div>
-            </div>
-          </div>
+                </Typography>
+              </Box>
+              <Box sx={{ display: "flex", justifyContent: "space-between", py: 1, borderBottom: "1px solid", borderColor: "rgba(255,255,255,0.1)" }}>
+                <Typography>シャンパン（ボトル）</Typography>
+                <Typography sx={{ color: "primary.main" }}>¥15,000〜</Typography>
+              </Box>
+              <Box sx={{ display: "flex", justifyContent: "space-between", py: 1 }}>
+                <Typography>ワイン（ボトル）</Typography>
+                <Typography sx={{ color: "primary.main" }}>¥8,000〜</Typography>
+              </Box>
+            </Box>
+          </Box>
 
-          {/* 女性ドリンク */}
-          <div>
-            <h4 className="font-serif text-[20px] text-[#d4af37] tracking-wider mb-6 text-center">
+          <Box>
+            <Typography
+              variant="h6"
+              sx={{ color: "primary.main", textAlign: "center", mb: 3 }}
+            >
               女性ドリンク
-            </h4>
-            <div className="bg-[#1a1a1a] border border-[#d4af37]/20 p-6 space-y-4">
-              <div className="flex justify-between items-center border-b border-white/10 pb-2">
-                <span className="text-white font-serif">ソフトドリンク</span>
-                <span className="text-[#d4af37]">¥1,000</span>
-              </div>
-              <div className="flex justify-between items-center border-b border-white/10 pb-2">
-                <span className="text-white font-serif">ビール・サワー</span>
-                <span className="text-[#d4af37]">¥1,500</span>
-              </div>
-              <div className="flex justify-between items-center border-b border-white/10 pb-2">
-                <span className="text-white font-serif">カクテル</span>
-                <span className="text-[#d4af37]">¥2,000</span>
-              </div>
-              <div className="flex justify-between items-center border-b border-white/10 pb-2">
-                <span className="text-white font-serif">
-                  シャンパン（グラス）
-                </span>
-                <span className="text-[#d4af37]">¥3,000</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-white font-serif">同伴出勤</span>
-                <span className="text-[#d4af37]">¥5,000</span>
-              </div>
-            </div>
-          </div>
-        </div>
+            </Typography>
+            <Box
+              sx={{
+                bgcolor: "background.paper",
+                border: "1px solid",
+                borderColor: "rgba(212, 175, 55, 0.2)",
+                p: 3,
+              }}
+            >
+              {[
+                ["ソフトドリンク", "¥1,000"],
+                ["ビール・サワー", "¥1,500"],
+                ["カクテル", "¥2,000"],
+                ["シャンパン（グラス）", "¥3,000"],
+                ["同伴出勤", "¥5,000"],
+              ].map(([name, price]) => (
+                <Box
+                  key={name}
+                  sx={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    py: 1,
+                    borderBottom: "1px solid",
+                    borderColor: "rgba(255,255,255,0.1)",
+                  }}
+                >
+                  <Typography>{name}</Typography>
+                  <Typography sx={{ color: "primary.main" }}>{price}</Typography>
+                </Box>
+              ))}
+            </Box>
+          </Box>
+        </Box>
 
-        {/* 注意事項 */}
-        <div className="mt-16 pt-8 border-t border-[#d4af37]/20">
-          <h5 className="font-serif text-[18px] text-[#d4af37] tracking-wider mb-4 text-center">
+        <Box sx={{ mt: 8, pt: 4, borderTop: "1px solid", borderColor: "rgba(212, 175, 55, 0.2)" }}>
+          <Typography
+            variant="h6"
+            sx={{ color: "primary.main", textAlign: "center", mb: 2 }}
+          >
             ご利用案内
-          </h5>
-          <div className="text-white/70 text-[14px] font-serif tracking-wide max-w-[800px] mx-auto space-y-2">
-            <p>・表示価格は全て税込みです</p>
-            <p>・お支払いは現金・クレジットカードをご利用いただけます</p>
-            <p>・ご予約のキャンセルは当日18時までにご連絡ください</p>
-            <p>・20歳未満の方のご入店はお断りしております</p>
-            <p>・ご同伴の女性のお客様は入場料無料です</p>
-          </div>
-        </div>
-      </div>
-    </section>
+          </Typography>
+          <Box sx={{ maxWidth: 800, mx: "auto" }}>
+            <Typography variant="body2" sx={{ color: "text.secondary" }}>
+              ・表示価格は全て税込みです
+              <br />
+              ・お支払いは現金・クレジットカードをご利用いただけます
+              <br />
+              ・ご予約のキャンセルは当日18時までにご連絡ください
+              <br />
+              ・20歳未満の方のご入店はお断りしております
+              <br />・ご同伴の女性のお客様は入場料無料です
+            </Typography>
+          </Box>
+        </Box>
+      </Container>
+    </Section>
   );
 }

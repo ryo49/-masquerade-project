@@ -9,6 +9,8 @@
 		"typecheck": "react-router typegen && tsc --noEmit"
 	},
 	"dependencies": {
+    "@mui/material": "^6.1.6",
+    "@mui/icons-material": "^6.1.6",
 		"@auth/core": "^0.37.2",
 		"@babel/generator": "^7.27.1",
 		"@chakra-ui/react": "2.8.2",

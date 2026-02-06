@@ -1,134 +1,148 @@
-import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { Box, Typography, IconButton, useMediaQuery, useTheme } from "@mui/material";
+import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
+import { Container, NavLink } from "./ui";
+
+const NAV_ITEMS = [
+  { href: "#", label: "HOME" },
+  { href: "#concept", label: "CONCEPT" },
+  { href: "#system", label: "SYSTEM" },
+  { href: "#access", label: "ACCESS" },
+  { href: "#recruit", label: "RECRUIT" },
+];
+
+const RESERVATION_PHONE = "0761-20-2022";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const theme = useTheme();
+  const isDesktop = useMediaQuery(theme.breakpoints.up("lg"));
 
   return (
-    <header className="sticky top-0 z-50 bg-black backdrop-blur-md border-b border-[#d4af37]/20">
-      <div className="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-20">
-        <div className="flex justify-between items-center h-[80px]">
-          {/* ロゴ */}
-          <div className="flex-shrink-0">
-            <div className="font-serif font-bold text-[24px] text-[#d4af37] tracking-wider">
+    <Box
+      component="header"
+      sx={{
+        position: "sticky",
+        top: 0,
+        zIndex: 50,
+        bgcolor: "background.default",
+        backdropFilter: "blur(12px)",
+        borderBottom: "1px solid",
+        borderColor: "rgba(212, 175, 55, 0.2)",
+      }}
+    >
+      <Container>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            height: 80,
+          }}
+        >
+          <Box sx={{ flexShrink: 0 }}>
+            <Typography
+              component="div"
+              sx={{
+                fontFamily: "inherit",
+                fontWeight: 700,
+                fontSize: 24,
+                color: "primary.main",
+                letterSpacing: "0.1em",
+              }}
+            >
               MASQUERADE
-            </div>
-            <div className="text-[10px] text-white/60 tracking-[0.2em] mt-1">
+            </Typography>
+            <Typography
+              component="div"
+              sx={{
+                fontSize: 10,
+                color: "text.secondary",
+                letterSpacing: "0.2em",
+                mt: 0.5,
+              }}
+            >
               KOMATSU
-            </div>
-          </div>
+            </Typography>
+          </Box>
 
-          {/* ナビゲーション（デスクトップ） */}
-          <nav className="hidden lg:flex space-x-12">
-            <a
-              href="#"
-              className="font-serif text-[14px] text-white hover:text-[#d4af37] relative group transition-all duration-300 tracking-wider"
-            >
-              HOME
-              <span className="absolute bottom-[-4px] left-0 w-0 h-[1px] bg-[#d4af37] group-hover:w-full transition-all duration-300"></span>
-            </a>
-            <a
-              href="#concept"
-              className="font-serif text-[14px] text-white hover:text-[#d4af37] relative group transition-all duration-300 tracking-wider"
-            >
-              CONCEPT
-            </a>
-            <a
-              href="#system"
-              className="font-serif text-[14px] text-white hover:text-[#d4af37] relative group transition-all duration-300 tracking-wider"
-            >
-              SYSTEM
-            </a>
-            <a
-              href="#access"
-              className="font-serif text-[14px] text-white hover:text-[#d4af37] relative group transition-all duration-300 tracking-wider"
-            >
-              ACCESS
-            </a>
-            <a
-              href="#recruit"
-              className="font-serif text-[14px] text-white hover:text-[#d4af37] relative group transition-all duration-300 tracking-wider"
-            >
-              RECRUIT
-            </a>
-          </nav>
+          <Box
+            component="nav"
+            sx={{
+              display: { xs: "none", lg: "flex" },
+              gap: 6,
+            }}
+          >
+            {NAV_ITEMS.map((item) => (
+              <NavLink key={item.label} href={item.href} label={item.label} />
+            ))}
+          </Box>
 
-          {/* 右側 */}
-          <div className="flex items-center space-x-6">
-            {/* 電話番号 */}
-            <div className={`${mobileMenuOpen ? "hidden" : "hidden md:block"}`}>
-              <div className="text-[#d4af37] text-[12px] font-serif">
+          <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+            <Box
+              sx={{
+                display: mobileMenuOpen ? "none" : { xs: "none", md: "block" },
+              }}
+            >
+              <Typography variant="caption" sx={{ color: "primary.main", display: "block" }}>
                 RESERVATION
-              </div>
-              <div className="text-white text-[18px] font-bold">
-                0761-20-2022
-              </div>
-            </div>
+              </Typography>
+              <Typography variant="body1" sx={{ fontWeight: 700, color: "text.primary" }}>
+                {RESERVATION_PHONE}
+              </Typography>
+            </Box>
 
-            {/* モバイルメニューボタン */}
-            <button
+            <IconButton
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 hover:bg-white/5 rounded-lg transition-all duration-200"
+              sx={{
+                display: { lg: "none" },
+                color: "primary.main",
+                "&:hover": { bgcolor: "rgba(255,255,255,0.05)" },
+              }}
+              aria-label={mobileMenuOpen ? "メニューを閉じる" : "メニューを開く"}
             >
-              {mobileMenuOpen ? (
-                <X size={24} className="text-[#d4af37]" />
-              ) : (
-                <Menu size={24} className="text-[#d4af37]" />
-              )}
-            </button>
-          </div>
-        </div>
-      </div>
+              {mobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
+            </IconButton>
+          </Box>
+        </Box>
+      </Container>
 
-      {/* モバイルメニュー */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden absolute top-full left-0 w-full bg-black/98 backdrop-blur-md border-b border-[#d4af37]/20">
-          <div className="max-w-[1280px] mx-auto px-6 py-8">
-            <nav className="flex flex-col space-y-6">
-              <a
-                href="#"
-                className="font-serif text-[16px] text-white hover:text-[#d4af37] transition-colors duration-200 tracking-wider"
-              >
-                HOME
-              </a>
-              <a
-                href="#concept"
-                className="font-serif text-[16px] text-white hover:text-[#d4af37] transition-colors duration-200 tracking-wider"
-              >
-                CONCEPT
-              </a>
-              <a
-                href="#system"
-                className="font-serif text-[16px] text-white hover:text-[#d4af37] transition-colors duration-200 tracking-wider"
-              >
-                SYSTEM
-              </a>
-              <a
-                href="#access"
-                className="font-serif text-[16px] text-white hover:text-[#d4af37] transition-colors duration-200 tracking-wider"
-              >
-                ACCESS
-              </a>
-              <a
-                href="#recruit"
-                className="font-serif text-[16px] text-white hover:text-[#d4af37] transition-colors duration-200 tracking-wider"
-              >
-                RECRUIT
-              </a>
-
-              {/* モバイル用電話番号 */}
-              <div className="pt-4 border-t border-[#d4af37]/20">
-                <div className="text-[#d4af37] text-[12px] font-serif">
+      {mobileMenuOpen && !isDesktop && (
+        <Box
+          sx={{
+            position: "absolute",
+            top: "100%",
+            left: 0,
+            right: 0,
+            bgcolor: "rgba(0,0,0,0.98)",
+            backdropFilter: "blur(12px)",
+            borderBottom: "1px solid",
+            borderColor: "rgba(212, 175, 55, 0.2)",
+          }}
+        >
+          <Container sx={{ py: 4 }}>
+            <Box component="nav" sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+              {NAV_ITEMS.map((item) => (
+                <NavLink
+                  key={item.label}
+                  href={item.href}
+                  label={item.label}
+                  onClick={() => setMobileMenuOpen(false)}
+                />
+              ))}
+              <Box sx={{ pt: 4, borderTop: "1px solid", borderColor: "rgba(212, 175, 55, 0.2)" }}>
+                <Typography variant="caption" sx={{ color: "primary.main" }}>
                   RESERVATION
-                </div>
-                <div className="text-white text-[18px] font-bold">
-                  0761-20-2022
-                </div>
-              </div>
-            </nav>
-          </div>
-        </div>
+                </Typography>
+                <Typography variant="body1" sx={{ fontWeight: 700, color: "text.primary" }}>
+                  {RESERVATION_PHONE}
+                </Typography>
+              </Box>
+            </Box>
+          </Container>
+        </Box>
       )}
-    </header>
+    </Box>
   );
 }
