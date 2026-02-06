@@ -14,7 +14,7 @@ const queryClient = new QueryClient({
 export const metadata = {
   title: {
     default:
-      "MASQUERADE（マスカレード）| 小松市のキャバクラ・ガールズバー・飲み屋・ポケバラ",
+      "MASQUERADE123（マスカレード123）| 小松市のキャバクラ・ガールズバー・飲み屋・ポケバラ",
     template: "%s | MASQUERADE（マスカレード）小松市",
   },
   description:
