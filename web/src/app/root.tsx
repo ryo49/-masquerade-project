@@ -367,7 +367,7 @@ export function Layout({ children }: { children: ReactNode }) {
     }
   }, [pathname]);
   return (
-    <html lang="en">
+    <html lang="ja">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -376,6 +376,115 @@ export function Layout({ children }: { children: ReactNode }) {
         <script type="module" src="/src/__create/dev-error-overlay.js"></script>
         <link rel="icon" href="/src/__create/favicon.png" />
         <LoadFonts />
+        {/* タスク2-1: メタタグのみ（スクリプトは 2-3 で追加） */}
+        <meta name="theme-color" content="#d4af37" />
+        <meta name="author" content="MASQUERADE" />
+        <meta name="geo.region" content="JP-17" />
+        <meta name="geo.placename" content="小松市" />
+        <meta name="geo.position" content="36.4017;136.4456" />
+        <meta name="ICBM" content="36.4017, 136.4456" />
+        <meta
+          name="google-site-verification"
+          content="Uku2Va3MorQPHUzZtFNuuYIy5nrxUQg3WgzzERqPw-s"
+        />
+        {/* タスク2-2: 構造化データ（ld+json） */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'NightClub',
+              name: 'MASQUERADE（マスカレード）',
+              alternateName: [
+                'マスカレード',
+                '小松マスカレード',
+                'マスカレード小松',
+                '小松市マスカレード',
+                'MASQUERADE小松',
+                'masquerade小松市',
+              ],
+              description:
+                '小松市の上質なキャバクラ・ガールズバー。マスカレード（MASQUERADE）は厳選された女性スタッフが心のこもったおもてなしでお迎えします。',
+              url: 'https://masquerade.created.app',
+              telephone: '0761-20-2022',
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: '小松駅徒歩8分',
+                addressLocality: '小松市',
+                addressRegion: '石川県',
+                addressCountry: 'JP',
+              },
+              geo: {
+                '@type': 'GeoCoordinates',
+                latitude: 36.4017,
+                longitude: 136.4456,
+              },
+              openingHours: 'Mo-Sa 20:00-24:00',
+              priceRange: '$$-$$$',
+              servedCuisine: 'Beverages',
+              hasOfferCatalog: {
+                '@type': 'OfferCatalog',
+                name: 'マスカレード料金システム',
+                itemListElement: [
+                  {
+                    '@type': 'Offer',
+                    itemOffered: {
+                      '@type': 'Service',
+                      name: 'マスカレード指名料金システム',
+                    },
+                  },
+                ],
+              },
+              areaServed: [
+                { '@type': 'Place', name: '小松市' },
+                { '@type': 'Place', name: '加賀市' },
+                { '@type': 'Place', name: '能美市' },
+                { '@type': 'Place', name: '白山市' },
+                { '@type': 'Place', name: '金沢市' },
+              ],
+              amenityFeature: [
+                {
+                  '@type': 'LocationFeatureSpecification',
+                  name: 'カラオケ無料',
+                },
+                { '@type': 'LocationFeatureSpecification', name: '個室完備' },
+                { '@type': 'LocationFeatureSpecification', name: '駐車場あり' },
+              ],
+            }),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              name: 'MASQUERADE（マスカレード）',
+              alternateName: [
+                'マスカレード',
+                '小松マスカレード',
+                'マスカレード小松市',
+                'MASQUERADE小松',
+              ],
+              url: 'https://masquerade.created.app',
+              logo: 'https://masquerade.created.app/logo.png',
+              contactPoint: {
+                '@type': 'ContactPoint',
+                telephone: '0761-20-2022',
+                contactType: 'customer service',
+                availableLanguage: 'Japanese',
+              },
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: '小松駅徒歩8分',
+                addressLocality: '小松市',
+                addressRegion: '石川県',
+                addressCountry: 'JP',
+              },
+              sameAs: ['https://masquerade.created.app'],
+            }),
+          }}
+        />
       </head>
       <body>
         <ClientOnly loader={() => children} />

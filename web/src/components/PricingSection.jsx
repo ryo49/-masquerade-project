@@ -1,7 +1,7 @@
 import { Check, Crown, Star, Sparkles } from "lucide-react";
+import { Section, Container } from "./ui";
 
-export default function PricingSection() {
-  const pricingPlans = [
+const PRICING_PLANS = [
     {
       id: 1,
       name: "ライトセット",
@@ -55,7 +55,7 @@ export default function PricingSection() {
     }
   ];
 
-  const additionalServices = [
+const ADDITIONAL_SERVICES = [
     { name: "延長料金", price: "3,000円/30分" },
     { name: "指名料", price: "2,000円〜" },
     { name: "個室利用", price: "5,000円" },
@@ -63,14 +63,17 @@ export default function PricingSection() {
     { name: "花束オーダー", price: "3,000円〜" }
   ];
 
+export default function PricingSection() {
   return (
-    <section id="pricing" className="relative py-20 bg-gradient-to-b from-[#2d2d2d] to-[#1a1a1a]">
-      {/* 背景装飾 */}
-      <div className="absolute top-0 left-1/4 w-64 h-64 bg-pink-500/10 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-0 right-1/4 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl"></div>
+    <Section
+      id="pricing"
+      variant="default"
+      className="relative !bg-gradient-to-b from-[#2d2d2d] to-[#1a1a1a]"
+    >
+      <div className="absolute top-0 left-1/4 w-64 h-64 bg-pink-500/10 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 right-1/4 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl" />
 
-      <div className="relative max-w-[1280px] mx-auto px-6 md:px-12 lg:px-20">
-        {/* セクションヘッダー */}
+      <Container className="relative">
         <div className="text-center mb-16">
           <div className="mb-4">
             <span className="font-noto-sans font-medium text-[12px] text-pink-300 uppercase tracking-[0.1em] bg-pink-500/10 px-4 py-2 rounded-full border border-pink-500/20">
@@ -87,9 +90,8 @@ export default function PricingSection() {
           </p>
         </div>
 
-        {/* 料金プラン */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-          {pricingPlans.map((plan) => (
+          {PRICING_PLANS.map((plan) => (
             <div
               key={plan.id}
               className={`relative bg-gradient-to-b from-gray-800/50 to-gray-900/50 rounded-3xl p-8 backdrop-blur-sm border transition-all duration-300 hover:-translate-y-2 hover:shadow-xl ${
@@ -174,7 +176,7 @@ export default function PricingSection() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {additionalServices.map((service, index) => (
+            {ADDITIONAL_SERVICES.map((service, index) => (
               <div
                 key={index}
                 className="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/10 hover:border-pink-500/30 transition-all duration-200"
@@ -199,7 +201,7 @@ export default function PricingSection() {
             </ul>
           </div>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

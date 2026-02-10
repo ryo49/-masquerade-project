@@ -1,20 +1,34 @@
+import { Section, Container, SectionTitle, FeatureCard } from "./ui";
+
+const FEATURE_ITEMS = [
+  {
+    title: "駅近立地",
+    description:
+      "小松駅徒歩8分、新幹線・ホテルからのアクセス抜群の好立地",
+    icon: <div className="w-8 h-8 bg-[#d4af37] rounded-full" />,
+  },
+  {
+    title: "心のこもったサービス",
+    description:
+      "厳選された女性スタッフが、お客様一人ひとりに寄り添った丁寧なおもてなしを提供いたします。会話を楽しみながら、特別な時間をお約束します。",
+    icon: <div className="w-8 h-8 bg-[#d4af37] rounded-full" />,
+  },
+  {
+    title: "カラオケ無料",
+    description:
+      "北陸エリアでも珍しいカラオケを無料でご提供し、楽しいひとときを演出",
+    icon: <div className="w-8 h-8 bg-[#d4af37] rounded-full" />,
+  },
+];
+
 export default function ConceptSection() {
   return (
-    <section
-      id="concept"
-      className="py-20 bg-gradient-to-b from-black to-[#1a1a1a]"
-    >
-      <div className="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-20">
-        {/* セクションタイトル */}
-        <div className="text-center mb-16">
-          <div className="w-24 h-[1px] bg-[#d4af37] mx-auto mb-6"></div>
-          <h2 className="font-serif text-[clamp(32px,5vw,48px)] text-white tracking-wider mb-4">
-            CONCEPT
-          </h2>
-          <p className="font-serif text-[16px] text-white/70 tracking-wide max-w-[600px] mx-auto">
-            小松市で上質な夜をお過ごしいただく、大人の時間を彩るおもてなし
-          </p>
-        </div>
+    <Section id="concept" variant="gradient">
+      <Container>
+        <SectionTitle
+          title="CONCEPT"
+          subtitle="小松市で上質な夜をお過ごしいただく、大人の時間を彩るおもてなし"
+        />
 
         {/* メインコンセプト */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-20">
@@ -56,7 +70,7 @@ export default function ConceptSection() {
                 alt="小松市キャバクラ MASQUERADE 店内の雰囲気"
                 className="w-full h-[300px] object-cover rounded-sm"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
             </div>
 
             <div className="relative overflow-hidden">
@@ -65,50 +79,23 @@ export default function ConceptSection() {
                 alt="小松ガールズバー MASQUERADE バーカウンター"
                 className="w-full h-[200px] object-cover rounded-sm"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
             </div>
           </div>
         </div>
 
         {/* 特徴 */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="text-center">
-            <div className="w-16 h-16 bg-[#d4af37]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <div className="w-8 h-8 bg-[#d4af37] rounded-full"></div>
-            </div>
-            <h4 className="font-serif text-[18px] text-[#d4af37] tracking-wider mb-3">
-              駅近立地
-            </h4>
-            <p className="font-serif text-[14px] text-white/80 leading-[1.6] tracking-wide">
-              小松駅徒歩8分、新幹線・ホテルからのアクセス抜群の好立地
-            </p>
-          </div>
-
-          <div className="text-center">
-            <div className="w-16 h-16 bg-[#d4af37]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <div className="w-8 h-8 bg-[#d4af37] rounded-full"></div>
-            </div>
-            <h4 className="font-serif text-[18px] text-[#d4af37] tracking-wider mb-3">
-              心のこもったサービス
-            </h4>
-            <p className="font-serif text-[14px] text-white/80 leading-[1.6] tracking-wide">
-              厳選された女性スタッフが、お客様一人ひとりに寄り添った丁寧なおもてなしを提供いたします。会話を楽しみながら、特別な時間をお約束します。
-            </p>
-          </div>
-
-          <div className="text-center">
-            <div className="w-16 h-16 bg-[#d4af37]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <div className="w-8 h-8 bg-[#d4af37] rounded-full"></div>
-            </div>
-            <h4 className="font-serif text-[18px] text-[#d4af37] tracking-wider mb-3">
-              カラオケ無料
-            </h4>
-            <p className="font-serif text-[14px] text-white/80 leading-[1.6] tracking-wide">
-              北陸エリアでも珍しいカラオケを無料でご提供し、楽しいひとときを演出
-            </p>
-          </div>
+          {FEATURE_ITEMS.map((item) => (
+            <FeatureCard
+              key={item.title}
+              icon={item.icon}
+              title={item.title}
+              description={item.description}
+            />
+          ))}
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

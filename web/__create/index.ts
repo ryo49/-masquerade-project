@@ -51,7 +51,11 @@ app.use('*', (c, next) => {
 app.use(contextStorage());
 
 app.onError((err, c) => {
-  if (c.req.method !== 'GET') {
+  // API（特に /api/auth/session）は JSON を期待するため、HTML を返すとクライアントで parse エラーになる
+  const isApiAuth = c.req.path.startsWith('/api/auth');
+  const acceptsJson =
+    c.req.header('Accept')?.includes('application/json') ?? false;
+  if (c.req.method !== 'GET' || isApiAuth || acceptsJson) {
     return c.json(
       {
         error: 'An error occurred in your app',
@@ -205,6 +209,15 @@ if (process.env.AUTH_SECRET) {
       ],
     }))
   );
+  app.use('/api/auth/*', async (c, next) => {
+    if (isAuthAction(c.req.path)) {
+      return authHandler()(c, next);
+    }
+    return next();
+  });
+} else {
+  // AUTH_SECRET 未設定時: クライアントが 500 を貰わないよう session だけ JSON で返す
+  app.get('/api/auth/session', (c) => c.json({ session: null }));
 }
 app.all('/integrations/:path{.+}', async (c, next) => {
   const queryParams = c.req.query();
@@ -227,12 +240,6 @@ app.all('/integrations/:path{.+}', async (c, next) => {
   });
 });
 
-app.use('/api/auth/*', async (c, next) => {
-  if (isAuthAction(c.req.path)) {
-    return authHandler()(c, next);
-  }
-  return next();
-});
 app.route(API_BASENAME, api);
 
 export default await createHonoServer({
