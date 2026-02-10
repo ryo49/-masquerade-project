@@ -1,10 +1,8 @@
 import { Heart, Star, Clock } from "lucide-react";
 import { useState } from "react";
+import { Section, Container } from "./ui";
 
-export default function CastSection() {
-  const [selectedCast, setSelectedCast] = useState(null);
-
-  const castMembers = [
+const CAST_MEMBERS = [
     {
       id: 1,
       name: "あいり",
@@ -98,13 +96,16 @@ export default function CastSection() {
     },
   ];
 
+export default function CastSection() {
+  const [selectedCast, setSelectedCast] = useState(null);
+
   return (
-    <section
+    <Section
       id="cast"
-      className="relative py-20 bg-gradient-to-b from-[#1a1a1a] to-[#2d2d2d]"
+      variant="default"
+      className="relative !bg-gradient-to-b from-[#1a1a1a] to-[#2d2d2d]"
     >
-      {/* セクションヘッダー */}
-      <div className="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-20 mb-16">
+      <Container className="mb-16">
         <div className="text-center">
           <div className="mb-4">
             <span className="font-noto-sans font-medium text-[12px] text-pink-300 uppercase tracking-[0.1em] bg-pink-500/10 px-4 py-2 rounded-full border border-pink-500/20">
@@ -120,12 +121,11 @@ export default function CastSection() {
             お気に入りのキャストを見つけてください。
           </p>
         </div>
-      </div>
+      </Container>
 
-      {/* キャストグリッド */}
-      <div className="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-20">
+      <Container>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {castMembers.map((cast) => (
+          {CAST_MEMBERS.map((cast) => (
             <div
               key={cast.id}
               className="group relative bg-gradient-to-b from-gray-800/50 to-gray-900/50 rounded-3xl overflow-hidden backdrop-blur-sm border border-white/10 hover:border-pink-500/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-pink-500/10"
@@ -219,13 +219,12 @@ export default function CastSection() {
           ))}
         </div>
 
-        {/* 詳細を見るボタン */}
         <div className="text-center mt-12">
           <button className="inline-flex items-center justify-center px-8 py-4 bg-transparent border-2 border-pink-400/50 text-pink-400 font-noto-sans font-semibold text-[16px] rounded-full hover:border-pink-400 hover:bg-pink-400/10 active:bg-pink-400/20 active:scale-[0.98] transition-all duration-200">
             すべてのキャストを見る
           </button>
         </div>
-      </div>
+      </Container>
 
       {/* モーダル（選択されたキャストの詳細） */}
       {selectedCast && (

@@ -7,6 +7,7 @@ import {
   Twitter,
   Facebook,
 } from "lucide-react";
+import { Container } from "./ui";
 
 export default function Footer() {
   const socialLinks = [
@@ -37,7 +38,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-gradient-to-b from-[#1a1a1a] to-black border-t border-[#d4af37]/20">
-      <div className="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-20">
+      <Container>
         {/* メインフッターコンテンツ */}
         <div className="pt-16 pb-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
@@ -213,11 +214,11 @@ export default function Footer() {
             </div>
           </div>
         </div>
-      </div>
+      </Container>
 
       {/* 緊急時の連絡先 */}
       <div className="bg-gradient-to-r from-[#2a241a] to-[#1a1a1a] border-t border-[#d4af37]/30">
-        <div className="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-20 py-4">
+        <Container className="py-4">
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4 text-center">
             <span className="font-serif text-[#d4af37] text-[14px] tracking-wide">
               緊急時・トラブル時のご連絡先：
@@ -232,7 +233,7 @@ export default function Footer() {
               (24時間対応)
             </span>
           </div>
-        </div>
+        </Container>
       </div>
     </footer>
   );

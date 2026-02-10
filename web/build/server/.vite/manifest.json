@@ -1,0 +1,21 @@
+{
+  "_index-DhDI7VL7.js": {
+    "file": "assets/index-DhDI7VL7.js",
+    "name": "index",
+    "dynamicImports": [
+      "virtual:react-router/server-build"
+    ]
+  },
+  "virtual:react-router/server-build": {
+    "file": "assets/server-build.js",
+    "name": "server-build",
+    "src": "virtual:react-router/server-build",
+    "isDynamicEntry": true,
+    "imports": [
+      "_index-DhDI7VL7.js"
+    ],
+    "css": [
+      "assets/server-build-BuT9ybA_.css"
+    ]
+  }
+}

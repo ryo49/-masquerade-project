@@ -1,12 +1,21 @@
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { Container, NavLink } from "./ui";
+
+const NAV_ITEMS = [
+  { href: "#", label: "HOME" },
+  { href: "#concept", label: "CONCEPT" },
+  { href: "#system", label: "SYSTEM" },
+  { href: "#access", label: "ACCESS" },
+  { href: "#recruit", label: "RECRUIT" },
+];
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 bg-black backdrop-blur-md border-b border-[#d4af37]/20">
-      <div className="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-20">
+      <Container>
         <div className="flex justify-between items-center h-[80px]">
           {/* ロゴ */}
           <div className="flex-shrink-0">
@@ -20,37 +29,9 @@ export default function Header() {
 
           {/* ナビゲーション（デスクトップ） */}
           <nav className="hidden lg:flex space-x-12">
-            <a
-              href="#"
-              className="font-serif text-[14px] text-white hover:text-[#d4af37] relative group transition-all duration-300 tracking-wider"
-            >
-              HOME
-              <span className="absolute bottom-[-4px] left-0 w-0 h-[1px] bg-[#d4af37] group-hover:w-full transition-all duration-300"></span>
-            </a>
-            <a
-              href="#concept"
-              className="font-serif text-[14px] text-white hover:text-[#d4af37] relative group transition-all duration-300 tracking-wider"
-            >
-              CONCEPT
-            </a>
-            <a
-              href="#system"
-              className="font-serif text-[14px] text-white hover:text-[#d4af37] relative group transition-all duration-300 tracking-wider"
-            >
-              SYSTEM
-            </a>
-            <a
-              href="#access"
-              className="font-serif text-[14px] text-white hover:text-[#d4af37] relative group transition-all duration-300 tracking-wider"
-            >
-              ACCESS
-            </a>
-            <a
-              href="#recruit"
-              className="font-serif text-[14px] text-white hover:text-[#d4af37] relative group transition-all duration-300 tracking-wider"
-            >
-              RECRUIT
-            </a>
+            {NAV_ITEMS.map((item) => (
+              <NavLink key={item.href + item.label} href={item.href} label={item.label} />
+            ))}
           </nav>
 
           {/* 右側 */}
@@ -78,43 +59,21 @@ export default function Header() {
             </button>
           </div>
         </div>
-      </div>
+      </Container>
 
       {/* モバイルメニュー */}
       {mobileMenuOpen && (
         <div className="lg:hidden absolute top-full left-0 w-full bg-black/98 backdrop-blur-md border-b border-[#d4af37]/20">
-          <div className="max-w-[1280px] mx-auto px-6 py-8">
+          <Container className="py-8">
             <nav className="flex flex-col space-y-6">
-              <a
-                href="#"
-                className="font-serif text-[16px] text-white hover:text-[#d4af37] transition-colors duration-200 tracking-wider"
-              >
-                HOME
-              </a>
-              <a
-                href="#concept"
-                className="font-serif text-[16px] text-white hover:text-[#d4af37] transition-colors duration-200 tracking-wider"
-              >
-                CONCEPT
-              </a>
-              <a
-                href="#system"
-                className="font-serif text-[16px] text-white hover:text-[#d4af37] transition-colors duration-200 tracking-wider"
-              >
-                SYSTEM
-              </a>
-              <a
-                href="#access"
-                className="font-serif text-[16px] text-white hover:text-[#d4af37] transition-colors duration-200 tracking-wider"
-              >
-                ACCESS
-              </a>
-              <a
-                href="#recruit"
-                className="font-serif text-[16px] text-white hover:text-[#d4af37] transition-colors duration-200 tracking-wider"
-              >
-                RECRUIT
-              </a>
+              {NAV_ITEMS.map((item) => (
+                <NavLink
+                  key={item.href + item.label}
+                  href={item.href}
+                  label={item.label}
+                  className="text-[16px]"
+                />
+              ))}
 
               {/* モバイル用電話番号 */}
               <div className="pt-4 border-t border-[#d4af37]/20">
@@ -126,7 +85,7 @@ export default function Header() {
                 </div>
               </div>
             </nav>
-          </div>
+          </Container>
         </div>
       )}
     </header>

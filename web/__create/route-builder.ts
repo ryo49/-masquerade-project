@@ -1,6 +1,5 @@
 import { readdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { Hono } from 'hono';
 import type { Handler } from 'hono/types';
 import updatedFetch from '../src/__create/fetch';
@@ -8,8 +7,12 @@ import updatedFetch from '../src/__create/fetch';
 const API_BASENAME = '/api';
 const api = new Hono();
 
-// Get current directory
-const __dirname = join(fileURLToPath(new URL('.', import.meta.url)), '../src/app/api');
+// API ルートのベースディレクトリ（bundle 後は import.meta.url が build 先を指すため、本番では cwd 基準にする）
+function getApiDir(): string {
+  const fromCwd = join(process.cwd(), 'src', 'app', 'api');
+  return fromCwd;
+}
+const __dirname = getApiDir();
 if (globalThis.fetch) {
   globalThis.fetch = updatedFetch;
 }

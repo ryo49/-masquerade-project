@@ -1,27 +1,47 @@
 import { MapPin, Clock, Phone, Train, Car } from "lucide-react";
+import { Section, Container, SectionTitle, Button } from "./ui";
+
+const ACCESS_ITEMS = [
+  {
+    title: "電車でお越しの場合",
+    icon: Train,
+    lines: [
+      "JR北陸本線「小松駅」徒歩8分",
+      "小松バス「土居原町」バス停徒歩2分",
+      "小松空港から車で約15分",
+    ],
+  },
+  {
+    title: "お車でお越しの場合",
+    icon: Car,
+    lines: [
+      "北陸自動車道「小松IC」より5分",
+      "国道8号線「土居原町交差点」すぐ",
+      "専用駐車場完備（3台）",
+    ],
+  },
+];
+
+const IconWrap = ({ children, className = "" }) => (
+  <div
+    className={`w-10 h-10 bg-[#d4af37]/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1 text-[#d4af37] ${className}`}
+  >
+    {children}
+  </div>
+);
 
 export default function AccessSection() {
   return (
-    <section
-      id="access"
-      className="py-20 bg-gradient-to-b from-black to-[#1a1a1a]"
-    >
-      <div className="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-20">
-        {/* セクションタイトル */}
-        <div className="text-center mb-16">
-          <div className="w-24 h-[1px] bg-[#d4af37] mx-auto mb-6"></div>
-          <h2 className="font-serif text-[clamp(32px,5vw,48px)] text-white tracking-wider mb-4">
-            ACCESS
-          </h2>
-          <p className="font-serif text-[16px] text-white/70 tracking-wide max-w-[600px] mx-auto">
-            小松市の中心部に位置し、アクセス良好な立地です
-          </p>
-        </div>
+    <Section id="access" variant="gradient">
+      <Container>
+        <SectionTitle
+          title="ACCESS"
+          subtitle="小松市の中心部に位置し、アクセス良好な立地です"
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
           {/* 左側：店舗情報 */}
           <div>
-            {/* 基本情報 */}
             <div className="bg-[#1a1a1a] border border-[#d4af37]/20 p-8 mb-8">
               <h3 className="font-serif text-[24px] text-[#d4af37] tracking-wider mb-8">
                 INFORMATION
@@ -85,53 +105,36 @@ export default function AccessSection() {
               </h3>
 
               <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-[#d4af37]/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                    <Train size={18} className="text-[#d4af37]" />
-                  </div>
-                  <div>
-                    <h4 className="font-serif text-white text-[16px] tracking-wide mb-2">
-                      電車でお越しの場合
-                    </h4>
-                    <div className="space-y-1 text-[14px] text-white/80 font-serif tracking-wide">
-                      <p>JR北陸本線「小松駅」徒歩8分</p>
-                      <p>小松バス「土居原町」バス停徒歩2分</p>
-                      <p>小松空港から車で約15分</p>
+                {ACCESS_ITEMS.map((item) => (
+                  <div key={item.title} className="flex items-start gap-4">
+                    <IconWrap>
+                      <item.icon size={18} className="text-[#d4af37]" />
+                    </IconWrap>
+                    <div>
+                      <h4 className="font-serif text-white text-[16px] tracking-wide mb-2">
+                        {item.title}
+                      </h4>
+                      <div className="space-y-1 text-[14px] text-white/80 font-serif tracking-wide">
+                        {item.lines.map((line) => (
+                          <p key={line}>{line}</p>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-[#d4af37]/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                    <Car size={18} className="text-[#d4af37]" />
-                  </div>
-                  <div>
-                    <h4 className="font-serif text-white text-[16px] tracking-wide mb-2">
-                      お車でお越しの場合
-                    </h4>
-                    <div className="space-y-1 text-[14px] text-white/80 font-serif tracking-wide">
-                      <p>北陸自動車道「小松IC」より5分</p>
-                      <p>国道8号線「土居原町交差点」すぐ</p>
-                      <p>専用駐車場完備（3台）</p>
-                    </div>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>
 
           {/* 右側：マップ&予約案内 */}
           <div className="space-y-8">
-            {/* マップエリア */}
             <div className="bg-[#1a1a1a] border border-[#d4af37]/20 overflow-hidden">
-              {/* マップヘッダー */}
               <div className="p-6 border-b border-[#d4af37]/20">
                 <h3 className="font-serif text-[20px] text-white tracking-wider">
                   MAP
                 </h3>
               </div>
 
-              {/* マップ表示エリア */}
               <div className="relative h-[350px] bg-[#0f0f0f]">
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="text-center">
@@ -147,7 +150,6 @@ export default function AccessSection() {
                   </div>
                 </div>
 
-                {/* グリッド背景 */}
                 <div
                   className="absolute inset-0 opacity-5"
                   style={{
@@ -155,18 +157,17 @@ export default function AccessSection() {
                       "linear-gradient(rgba(212,175,55,.3) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,.3) 1px, transparent 1px)",
                     backgroundSize: "25px 25px",
                   }}
-                ></div>
+                />
               </div>
 
-              {/* マップフッター */}
               <div className="p-6 bg-[#0f0f0f] border-t border-[#d4af37]/10">
                 <div className="flex justify-between items-center">
                   <p className="font-serif text-white/70 text-[14px] tracking-wide">
                     小松駅より徒歩8分
                   </p>
-                  <button className="px-6 py-3 bg-[#d4af37] text-black font-serif font-semibold text-[14px] tracking-wider hover:bg-[#b8941f] transition-all duration-300">
+                  <Button variant="primary" className="px-6 py-3 text-[14px]">
                     Google Map
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>
@@ -195,10 +196,15 @@ export default function AccessSection() {
                   </div>
                 </div>
 
-                <button className="w-full py-4 bg-[#d4af37] text-black font-serif font-bold text-[16px] tracking-wider hover:bg-[#b8941f] transition-all duration-300 flex items-center justify-center gap-3">
-                  <Phone size={20} />
-                  今すぐ電話で予約
-                </button>
+                <a href="tel:0761-123-4567" className="block">
+                  <Button
+                    variant="primary"
+                    className="w-full py-4 text-[16px] gap-2"
+                  >
+                    <Phone size={20} />
+                    今すぐ電話で予約
+                  </Button>
+                </a>
 
                 <div className="mt-6 pt-6 border-t border-[#d4af37]/20">
                   <p className="font-serif text-[12px] text-white/60 tracking-wide leading-relaxed">
@@ -209,7 +215,7 @@ export default function AccessSection() {
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

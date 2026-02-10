@@ -1,22 +1,26 @@
 import { MapPin, Clock, Phone, Train, Car, Wifi, Shield, Music, Camera } from "lucide-react";
+import { Section, Container } from "./ui";
 
-export default function StoreInfoSection() {
-  const storeFeatures = [
+const STORE_FEATURES = [
     { icon: Wifi, title: "高速Wi-Fi完備", description: "快適なネット環境" },
     { icon: Shield, title: "完全個室対応", description: "プライバシー保護" },
     { icon: Music, title: "カラオケ設備", description: "最新機種完備" },
     { icon: Camera, title: "撮影サービス", description: "記念写真撮影" }
   ];
 
-  const accessInfo = [
+const ACCESS_INFO = [
     { icon: Train, title: "電車でお越しの場合", description: "銀座駅C8出口より徒歩3分\n東銀座駅A2出口より徒歩5分" },
     { icon: Car, title: "お車でお越しの場合", description: "近隣コインパーキング多数\n提携駐車場割引あり" }
   ];
 
+export default function StoreInfoSection() {
   return (
-    <section id="access" className="relative py-20 bg-gradient-to-b from-[#1a1a1a] to-[#2d2d2d]">
-      <div className="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-20">
-        {/* セクションヘッダー */}
+    <Section
+      id="store-info"
+      variant="default"
+      className="relative !bg-gradient-to-b from-[#1a1a1a] to-[#2d2d2d]"
+    >
+      <Container>
         <div className="text-center mb-16">
           <div className="mb-4">
             <span className="font-noto-sans font-medium text-[12px] text-pink-300 uppercase tracking-[0.1em] bg-pink-500/10 px-4 py-2 rounded-full border border-pink-500/20">
@@ -82,7 +86,7 @@ export default function StoreInfoSection() {
               <h3 className="font-noto-sans font-bold text-white text-[24px] mb-6">設備・サービス</h3>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {storeFeatures.map((feature, index) => {
+                {STORE_FEATURES.map((feature, index) => {
                   const IconComponent = feature.icon;
                   return (
                     <div key={index} className="flex items-start gap-4">
@@ -107,7 +111,7 @@ export default function StoreInfoSection() {
               <h3 className="font-noto-sans font-bold text-white text-[24px] mb-6">アクセス</h3>
               
               <div className="space-y-8">
-                {accessInfo.map((info, index) => {
+                {ACCESS_INFO.map((info, index) => {
                   const IconComponent = info.icon;
                   return (
                     <div key={index} className="flex items-start gap-4">
@@ -192,7 +196,7 @@ export default function StoreInfoSection() {
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }
